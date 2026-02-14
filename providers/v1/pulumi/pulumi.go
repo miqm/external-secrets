@@ -85,7 +85,7 @@ func createSubmaps(input map[string]interface{}) map[string]interface{} {
 	return result
 }
 
-func (c *client) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (c *client) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	secretKey := data.GetSecretKey()
 	if secretKey == "" {
 		return errors.New(errPushWholeSecret)

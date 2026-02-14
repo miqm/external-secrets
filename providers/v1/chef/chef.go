@@ -344,7 +344,7 @@ func (providerchef *Providerchef) DeleteSecret(_ context.Context, _ esv1.PushSec
 }
 
 // PushSecret implements the push operation for Chef Infra Server secrets. Currently not implemented.
-func (providerchef *Providerchef) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (providerchef *Providerchef) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errors.New(errNotImplemented)
 }
 

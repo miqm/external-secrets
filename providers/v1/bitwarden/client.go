@@ -53,7 +53,7 @@ var (
 // the secret belongs to even though technically Create allows multiple projects. This is
 // to ensure that we push to the same project always, and so we can determine reliably that
 // we don't need to push again.
-func (p *Provider) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (p *Provider) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	spec := p.store.GetSpec()
 	if spec == nil || spec.Provider == nil {
 		return errors.New(errNoProvider)

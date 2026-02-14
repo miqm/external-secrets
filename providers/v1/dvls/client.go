@@ -124,7 +124,7 @@ func (c *Client) GetAllSecrets(_ context.Context, _ esv1.ExternalSecretFind) (ma
 }
 
 // PushSecret updates an existing entry's password field.
-func (c *Client) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (c *Client) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	if secret == nil {
 		return errors.New("secret is required for DVLS push")
 	}

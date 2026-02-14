@@ -96,7 +96,7 @@ func (c *client) GetSecretMap(ctx context.Context, ref esv1.ExternalSecretDataRe
 	return secretData, nil
 }
 
-func (c *client) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (c *client) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errors.New(errPushSecretsNotSupported)
 }
 

@@ -438,7 +438,7 @@ func MaintenanceStatus() esv1.MaintenanceStatus {
 }
 
 // PushSecret implements v1beta1.SecretsClient.
-func (p *Provider) PushSecret(_ context.Context, secret *v1.Secret, psd esv1.PushSecretData) error {
+func (p *Provider) PushSecret(_ context.Context, secret *v1.Secret, psd esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	ESOLogger.Info("Pushing secret to BeyondTrust Password Safe")
 	value, err := esutils.ExtractSecretData(psd, secret)
 

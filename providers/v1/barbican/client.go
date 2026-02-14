@@ -125,7 +125,7 @@ func (c *Client) GetSecretMap(ctx context.Context, ref esapi.ExternalSecretDataR
 }
 
 // PushSecret is not implemented right now for Barbican.
-func (c *Client) PushSecret(_ context.Context, _ *corev1.Secret, _ esapi.PushSecretData) error {
+func (c *Client) PushSecret(_ context.Context, _ *corev1.Secret, _ esapi.PushSecretData, _ esapi.PushSecretUpdatePolicy) error {
 	return fmt.Errorf("barbican provider does not support pushing secrets")
 }
 

@@ -150,7 +150,7 @@ func (p *PasswordDepot) Validate() (esv1.ValidationResult, error) {
 }
 
 // PushSecret is not implemented for PasswordDepot as it is read-only.
-func (p *PasswordDepot) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (p *PasswordDepot) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return fmt.Errorf(errNotImplemented, "PushSecret")
 }
 

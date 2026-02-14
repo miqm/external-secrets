@@ -164,7 +164,7 @@ func (c *Client) accessSecret(ctx context.Context, key, version string) ([]byte,
 }
 
 // PushSecret pushes a secret to CloudRu Secret Manager.
-func (c *Client) PushSecret(context.Context, *corev1.Secret, esv1.PushSecretData) error {
+func (c *Client) PushSecret(context.Context, *corev1.Secret, esv1.PushSecretData, esv1.PushSecretUpdatePolicy) error {
 	return fmt.Errorf("push secret is not supported")
 }
 

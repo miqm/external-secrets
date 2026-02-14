@@ -129,7 +129,7 @@ func (provider *ProviderPassbolt) GetSecret(ctx context.Context, ref esv1.Extern
 }
 
 // PushSecret is not implemented for Passbolt as it is read-only.
-func (provider *ProviderPassbolt) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (provider *ProviderPassbolt) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errors.New(errNotImplemented)
 }
 

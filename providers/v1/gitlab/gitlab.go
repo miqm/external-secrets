@@ -101,7 +101,7 @@ func (g *gitlabBase) SecretExists(_ context.Context, _ esv1.PushSecretRemoteRef)
 	return false, errors.New(errNotImplemented)
 }
 
-func (g *gitlabBase) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (g *gitlabBase) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errors.New(errNotImplemented)
 }
 

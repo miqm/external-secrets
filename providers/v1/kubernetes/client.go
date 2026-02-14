@@ -111,7 +111,7 @@ func (c *Client) SecretExists(_ context.Context, _ esv1.PushSecretRemoteRef) (bo
 }
 
 // PushSecret creates or updates a secret in Kubernetes.
-func (c *Client) PushSecret(ctx context.Context, secret *v1.Secret, data esv1.PushSecretData) error {
+func (c *Client) PushSecret(ctx context.Context, secret *v1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	if data.GetProperty() == "" && data.GetSecretKey() != "" {
 		return errors.New("requires property in RemoteRef to push secret value if secret key is defined")
 	}

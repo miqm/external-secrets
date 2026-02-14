@@ -101,7 +101,7 @@ func (c *Client) GetAllSecrets(_ context.Context, _ esapi.ExternalSecretFind) (m
 }
 
 // PushSecret creates or updates a secret in Volcengine Secrets Manager.
-func (c *Client) PushSecret(_ context.Context, _ *corev1.Secret, _ esapi.PushSecretData) error {
+func (c *Client) PushSecret(_ context.Context, _ *corev1.Secret, _ esapi.PushSecretData, _ esapi.PushSecretUpdatePolicy) error {
 	return errors.New(notImplemented)
 }
 

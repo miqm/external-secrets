@@ -96,7 +96,7 @@ func (c *Client) GetConjurClient(ctx context.Context) (SecretsClient, error) {
 }
 
 // PushSecret will write a single secret into the provider.
-func (c *Client) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (c *Client) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	// NOT IMPLEMENTED
 	return nil
 }

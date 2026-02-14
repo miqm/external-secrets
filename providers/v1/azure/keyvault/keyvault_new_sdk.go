@@ -45,7 +45,7 @@ import (
 )
 
 // New SDK implementations for setter methods.
-func (a *Azure) setKeyVaultSecretWithNewSDK(ctx context.Context, secretName string, value []byte, _ *time.Time, tags map[string]string) error {
+func (a *Azure) setKeyVaultSecretWithNewSDK(ctx context.Context, secretName string, value []byte, _ *time.Time, tags map[string]string, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	// Check if secret exists and if we can create/update it
 	existingSecret, err := a.secretsClient.GetSecret(ctx, secretName, "", nil)
 	metrics.ObserveAPICall(constants.ProviderAzureKV, constants.CallAzureKVGetSecret, err)
@@ -59,7 +59,9 @@ func (a *Azure) setKeyVaultSecretWithNewSDK(ctx context.Context, secretName stri
 		// Check if managed by external-secrets using new SDK tags
 		if existingSecret.Tags != nil {
 			if managedByTag, exists := existingSecret.Tags[managedBy]; !exists || managedByTag == nil || *managedByTag != managerLabel {
-				return fmt.Errorf("secret %v not managed by external-secrets", secretName)
+				if updatePolicy != esv1.PushSecretUpdatePolicyForce {
+					return fmt.Errorf("secret %v not managed by external-secrets", secretName)
+				}
 			}
 		}
 
@@ -99,7 +101,7 @@ func (a *Azure) setKeyVaultSecretWithNewSDK(ctx context.Context, secretName stri
 	return nil
 }
 
-func (a *Azure) setKeyVaultCertificateWithNewSDK(ctx context.Context, secretName string, value []byte, tags map[string]string) error {
+func (a *Azure) setKeyVaultCertificateWithNewSDK(ctx context.Context, secretName string, value []byte, tags map[string]string, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	val := b64.StdEncoding.EncodeToString(value)
 	localCert, err := getCertificateFromValue(value)
 	if err != nil {
@@ -119,7 +121,9 @@ func (a *Azure) setKeyVaultCertificateWithNewSDK(ctx context.Context, secretName
 		// Check if managed by external-secrets
 		if cert.Tags != nil {
 			if managedByTag, exists := cert.Tags[managedBy]; !exists || managedByTag == nil || *managedByTag != managerLabel {
-				return fmt.Errorf("certificate %v not managed by external-secrets", secretName)
+				if updatePolicy != esv1.PushSecretUpdatePolicyForce {
+					return fmt.Errorf("certificate %v not managed by external-secrets", secretName)
+				}
 			}
 		}
 
@@ -151,7 +155,7 @@ func (a *Azure) setKeyVaultCertificateWithNewSDK(ctx context.Context, secretName
 	return nil
 }
 
-func (a *Azure) setKeyVaultKeyWithNewSDK(ctx context.Context, secretName string, value []byte, tags map[string]string) error {
+func (a *Azure) setKeyVaultKeyWithNewSDK(ctx context.Context, secretName string, value []byte, tags map[string]string, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	key, err := getKeyFromValue(value)
 	if err != nil {
 		return fmt.Errorf("could not load private key %v: %w", secretName, err)
@@ -183,7 +187,9 @@ func (a *Azure) setKeyVaultKeyWithNewSDK(ctx context.Context, secretName string,
 	} else if keyFromVault.Tags != nil {
 		// Check if managed by external-secrets
 		if managedByTag, exists := keyFromVault.Tags[managedBy]; !exists || managedByTag == nil || *managedByTag != managerLabel {
-			return fmt.Errorf("key %v not managed by external-secrets", secretName)
+			if updatePolicy != esv1.PushSecretUpdatePolicyForce {
+				return fmt.Errorf("key %v not managed by external-secrets", secretName)
+			}
 		}
 	}
 

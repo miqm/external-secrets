@@ -113,7 +113,7 @@ const (
 )
 
 // PushSecret creates or updates a secret in the Oracle Cloud Infrastructure Vault.
-func (vms *VaultManagementService) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (vms *VaultManagementService) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	if vms.encryptionKey == "" {
 		return errors.New("SecretStore must reference encryption key")
 	}
