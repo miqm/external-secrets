@@ -194,7 +194,7 @@ func (w *WebHook) SecretExists(ctx context.Context, remoteRef esv1.PushSecretRem
 }
 
 // PushSecret pushes a secret to a remote store.
-func (w *WebHook) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (w *WebHook) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	if data.GetRemoteKey() == "" {
 		return errors.New("remote key must be defined")
 	}

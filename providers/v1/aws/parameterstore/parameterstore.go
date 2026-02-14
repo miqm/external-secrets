@@ -193,7 +193,7 @@ func (pm *ParameterStore) SecretExists(ctx context.Context, pushSecretRef esv1.P
 // The secret is identified by the remote key, which is the name of the parameter in Parameter Store.
 // The value of the secret is taken from the secret data, and can be either the entire secret or a specific key within the secret.
 // Tags are applied to the secret for management and identification.
-func (pm *ParameterStore) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (pm *ParameterStore) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	var (
 		value []byte
 		err   error
@@ -259,7 +259,7 @@ func (pm *ParameterStore) PushSecret(ctx context.Context, secret *corev1.Secret,
 
 	// If we have a valid parameter returned to us, check its tags
 	if existing != nil && existing.Parameter != nil {
-		return pm.setExisting(ctx, existing, secretName, value, secretRequest, meta.Spec.Tags)
+		return pm.setExisting(ctx, existing, secretName, value, secretRequest, meta.Spec.Tags, updatePolicy)
 	}
 
 	// let's set the secret
@@ -284,7 +284,7 @@ func convertMap(in map[string][]byte) map[string]string {
 	return m
 }
 
-func (pm *ParameterStore) setExisting(ctx context.Context, existing *ssm.GetParameterOutput, secretName string, value []byte, secretRequest ssm.PutParameterInput, metaTags map[string]string) error {
+func (pm *ParameterStore) setExisting(ctx context.Context, existing *ssm.GetParameterOutput, secretName string, value []byte, secretRequest ssm.PutParameterInput, metaTags map[string]string, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	tags, err := pm.getTagsByName(ctx, existing)
 	if err != nil {
 		return fmt.Errorf("error getting the existing tags for the parameter %v: %w", secretName, err)
@@ -292,7 +292,7 @@ func (pm *ParameterStore) setExisting(ctx context.Context, existing *ssm.GetPara
 
 	isManaged := isManagedByESO(tags)
 
-	if !isManaged {
+	if !isManaged && updatePolicy != esv1.PushSecretUpdatePolicyForce {
 		return errors.New("secret not managed by external-secrets")
 	}
 

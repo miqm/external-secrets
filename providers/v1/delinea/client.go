@@ -68,7 +68,7 @@ func (c *client) GetSecret(ctx context.Context, ref esv1.ExternalSecretDataRemot
 	return []byte(val.String()), nil
 }
 
-func (c *client) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (c *client) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errors.New("pushing secrets is not supported by Delinea DevOps Secrets Vault")
 }
 

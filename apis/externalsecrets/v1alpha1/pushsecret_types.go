@@ -53,7 +53,7 @@ type PushSecretStoreRef struct {
 }
 
 // PushSecretUpdatePolicy defines how push secrets are updated in the provider.
-// +kubebuilder:validation:Enum=Replace;IfNotExists
+// +kubebuilder:validation:Enum=Replace;IfNotExists;Force
 type PushSecretUpdatePolicy string
 
 const (
@@ -61,6 +61,8 @@ const (
 	PushSecretUpdatePolicyReplace PushSecretUpdatePolicy = "Replace"
 	// PushSecretUpdatePolicyIfNotExists only creates secrets that don't exist in the provider.
 	PushSecretUpdatePolicyIfNotExists PushSecretUpdatePolicy = "IfNotExists"
+	// PushSecretUpdatePolicyForce updates secrets regardless of external-secrets management markers.
+	PushSecretUpdatePolicyForce PushSecretUpdatePolicy = "Force"
 )
 
 // PushSecretDeletionPolicy defines how push secrets are deleted in the provider.

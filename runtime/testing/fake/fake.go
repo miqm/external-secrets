@@ -89,7 +89,7 @@ func (v *Client) GetAllSecrets(ctx context.Context, ref esv1.ExternalSecretFind)
 	return v.GetAllSecretsFn(ctx, ref)
 }
 
-func (v *Client) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (v *Client) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	v.mu.Lock()
 	defer v.mu.Unlock()
 	v.pushSecretData[data.GetRemoteKey()] = SetSecretCallArgs{

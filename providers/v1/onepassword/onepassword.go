@@ -342,7 +342,7 @@ func generateNewItemField(label, newVal string) *onepassword.ItemField {
 }
 
 // PushSecret creates or updates a secret in 1Password.
-func (provider *ProviderOnePassword) PushSecret(ctx context.Context, secret *corev1.Secret, ref esv1.PushSecretData) error {
+func (provider *ProviderOnePassword) PushSecret(ctx context.Context, secret *corev1.Secret, ref esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	provider.mu.Lock()
 	defer provider.mu.Unlock()
 	val, ok := secret.Data[ref.GetSecretKey()]

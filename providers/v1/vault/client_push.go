@@ -32,7 +32,7 @@ import (
 	"github.com/external-secrets/external-secrets/runtime/metrics"
 )
 
-func (c *client) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (c *client) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	var (
 		value []byte
 		err   error
@@ -77,9 +77,11 @@ func (c *client) PushSecret(ctx context.Context, secret *corev1.Secret, data esv
 		if err != nil {
 			return err
 		}
-		manager, ok := metadata["managed-by"]
-		if !ok || manager != "external-secrets" {
-			return errors.New("secret not managed by external-secrets")
+		if updatePolicy != esv1.PushSecretUpdatePolicyForce {
+			manager, ok := metadata["managed-by"]
+			if !ok || manager != "external-secrets" {
+				return errors.New("secret not managed by external-secrets")
+			}
 		}
 		// Remove the metadata map to check the reconcile difference
 		if c.store.Version == esv1.VaultKVStoreV1 {

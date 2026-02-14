@@ -103,7 +103,7 @@ func (dsm *DSM) SecretExists(_ context.Context, _ esv1.PushSecretRemoteRef) (boo
 
 // PushSecret implements ESO interface and push a single secret to senhasegura provider with DSM service.
 // Not implemented yet.
-func (dsm *DSM) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (dsm *DSM) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errNotImplemented
 }
 

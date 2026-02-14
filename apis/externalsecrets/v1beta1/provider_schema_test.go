@@ -40,7 +40,7 @@ func (p *PP) NewClient(_ context.Context, _ GenericStore, _ client.Client, _ str
 }
 
 // PushSecret writes a single secret into a provider.
-func (p *PP) PushSecret(_ context.Context, _ *corev1.Secret, _ PushSecretData) error {
+func (p *PP) PushSecret(_ context.Context, _ *corev1.Secret, _ PushSecretData, _ PushSecretUpdatePolicy) error {
 	return nil
 }
 

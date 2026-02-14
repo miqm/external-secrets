@@ -108,7 +108,7 @@ func (s *SecretManager) GetSecret(_ context.Context, ref esv1.ExternalSecretData
 }
 
 // PushSecret is not implemented for Previder Vault.
-func (s *SecretManager) PushSecret(context.Context, *corev1.Secret, esv1.PushSecretData) error {
+func (s *SecretManager) PushSecret(context.Context, *corev1.Secret, esv1.PushSecretData, esv1.PushSecretUpdatePolicy) error {
 	return errors.New(errNotImplemented)
 }
 

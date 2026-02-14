@@ -110,7 +110,7 @@ func (ibm *providerIBM) SecretExists(_ context.Context, _ esv1.PushSecretRemoteR
 }
 
 // PushSecret not implemented.
-func (ibm *providerIBM) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (ibm *providerIBM) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errors.New(errNotImplemented)
 }
 

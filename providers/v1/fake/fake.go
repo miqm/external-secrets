@@ -118,7 +118,7 @@ func (p *Provider) SecretExists(_ context.Context, ref esv1.PushSecretRemoteRef)
 	return ok, nil
 }
 
-func (p *Provider) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (p *Provider) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	value := secret.Data[data.GetSecretKey()]
 	currentData, ok := p.config[data.GetRemoteKey()]
 	if !ok {

@@ -81,7 +81,7 @@ type client struct {
 	vaultIDMu     sync.RWMutex
 }
 
-func (c *client) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (c *client) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	// First, make sure the vault name still matches the ID we have stored. If not, we have to look it up again.
 	err := c.verifyVaultNameStillMatchesID(ctx)
 	if err != nil {

@@ -237,7 +237,7 @@ func (sm *SecretsManager) handleSecretError(err error) (bool, error) {
 }
 
 // PushSecret pushes a secret to AWS Secrets Manager.
-func (sm *SecretsManager) PushSecret(ctx context.Context, secret *corev1.Secret, psd esv1.PushSecretData) error {
+func (sm *SecretsManager) PushSecret(ctx context.Context, secret *corev1.Secret, psd esv1.PushSecretData, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	value, err := esutils.ExtractSecretData(psd, secret)
 	if err != nil {
 		return fmt.Errorf("failed to extract secret data: %w", err)
@@ -260,7 +260,7 @@ func (sm *SecretsManager) PushSecret(ctx context.Context, secret *corev1.Secret,
 			return sm.createSecretWithContext(ctx, secretName, psd, finalValue)
 		}
 		return err
-	} else if !isManagedByESO(describeSecretOutput) {
+	} else if updatePolicy != esv1.PushSecretUpdatePolicyForce && !isManagedByESO(describeSecretOutput) {
 		return errors.New("secret not managed by external-secrets")
 	}
 

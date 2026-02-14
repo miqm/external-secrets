@@ -53,7 +53,7 @@ func (c *yandexCloudSecretsClient) SecretExists(_ context.Context, _ esv1.PushSe
 	return false, errors.New(errNotImplemented)
 }
 
-func (c *yandexCloudSecretsClient) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (c *yandexCloudSecretsClient) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errors.New(errNotImplemented)
 }
 

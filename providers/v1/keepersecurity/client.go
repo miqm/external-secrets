@@ -189,7 +189,7 @@ func (c *Client) Close(_ context.Context) error {
 }
 
 // PushSecret creates or updates a secret in Keeper Security.
-func (c *Client) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (c *Client) PushSecret(_ context.Context, secret *corev1.Secret, data esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	if data.GetSecretKey() == "" {
 		return errors.New("pushing the whole secret is not yet implemented")
 	}

@@ -449,7 +449,7 @@ func (r *Reconciler) handlePushSecretDataForStore(
 		case esapi.PushSecretUpdatePolicyReplace:
 		default:
 		}
-		if err := secretClient.PushSecret(ctx, secret, data); err != nil {
+		if err := secretClient.PushSecret(ctx, secret, data, esv1.PushSecretUpdatePolicy(ps.Spec.UpdatePolicy)); err != nil {
 			return out, fmt.Errorf(errSetSecretFailed, key, storeName, err)
 		}
 		out[storeKey][statusRef(data)] = data

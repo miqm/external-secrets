@@ -212,7 +212,7 @@ func (p *Provider) Validate() (esv1.ValidationResult, error) {
 
 // PushSecret will write a single secret into the provider.
 // This is not implemented for this provider.
-func (p *Provider) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData) error {
+func (p *Provider) PushSecret(_ context.Context, _ *corev1.Secret, _ esv1.PushSecretData, _ esv1.PushSecretUpdatePolicy) error {
 	return errNotImplemented
 }
 

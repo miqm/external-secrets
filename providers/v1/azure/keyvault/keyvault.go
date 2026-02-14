@@ -527,7 +527,7 @@ func getKeyFromValue(value []byte) (any, error) {
 	}
 }
 
-func canCreate(tags map[string]*string, err error) (bool, error) {
+func canCreate(tags map[string]*string, err error, updatePolicy esv1.PushSecretUpdatePolicy) (bool, error) {
 	aerr := &autorest.DetailedError{}
 	conv := errors.As(err, aerr)
 	if err != nil && !conv {
@@ -538,17 +538,17 @@ func canCreate(tags map[string]*string, err error) (bool, error) {
 	}
 	if err == nil {
 		manager, ok := tags[managedBy]
-		if !ok || manager == nil || *manager != managerLabel {
+		if updatePolicy != esv1.PushSecretUpdatePolicyForce && (!ok || manager == nil || *manager != managerLabel) {
 			return false, errors.New("not managed by external-secrets")
 		}
 	}
 	return true, nil
 }
 
-func (a *Azure) setKeyVaultSecret(ctx context.Context, secretName string, value []byte, expires *date.UnixTime, tags map[string]string) error {
+func (a *Azure) setKeyVaultSecret(ctx context.Context, secretName string, value []byte, expires *date.UnixTime, tags map[string]string, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	secret, err := a.baseClient.GetSecret(ctx, *a.provider.VaultURL, secretName, "")
 	metrics.ObserveAPICall(constants.ProviderAzureKV, constants.CallAzureKVGetSecret, err)
-	ok, err := canCreate(secret.Tags, err)
+	ok, err := canCreate(secret.Tags, err, updatePolicy)
 	if err != nil {
 		return fmt.Errorf("cannot get secret %v: %w", secretName, err)
 	}
@@ -591,7 +591,7 @@ func (a *Azure) setKeyVaultSecret(ctx context.Context, secretName string, value 
 	return nil
 }
 
-func (a *Azure) setKeyVaultCertificate(ctx context.Context, secretName string, value []byte, tags map[string]string) error {
+func (a *Azure) setKeyVaultCertificate(ctx context.Context, secretName string, value []byte, tags map[string]string, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	val := b64.StdEncoding.EncodeToString(value)
 	localCert, err := getCertificateFromValue(value)
 	if err != nil {
@@ -599,7 +599,7 @@ func (a *Azure) setKeyVaultCertificate(ctx context.Context, secretName string, v
 	}
 	cert, err := a.baseClient.GetCertificate(ctx, *a.provider.VaultURL, secretName, "")
 	metrics.ObserveAPICall(constants.ProviderAzureKV, constants.CallAzureKVGetCertificate, err)
-	ok, err := canCreate(cert.Tags, err)
+	ok, err := canCreate(cert.Tags, err, updatePolicy)
 	if err != nil {
 		return fmt.Errorf("cannot get certificate %v: %w", secretName, err)
 	}
@@ -640,7 +640,7 @@ func equalKeys(newKey, oldKey keyvault.JSONWebKey) bool {
 
 	return newKey.Kty == oldKey.Kty && (rsaCheck || symmetricCheck)
 }
-func (a *Azure) setKeyVaultKey(ctx context.Context, secretName string, value []byte, tags map[string]string) error {
+func (a *Azure) setKeyVaultKey(ctx context.Context, secretName string, value []byte, tags map[string]string, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	key, err := getKeyFromValue(value)
 	if err != nil {
 		return fmt.Errorf("could not load private key %v: %w", secretName, err)
@@ -660,7 +660,7 @@ func (a *Azure) setKeyVaultKey(ctx context.Context, secretName string, value []b
 	}
 	keyFromVault, err := a.baseClient.GetKey(ctx, *a.provider.VaultURL, secretName, "")
 	metrics.ObserveAPICall(constants.ProviderAzureKV, constants.CallAzureKVGetKey, err)
-	ok, err := canCreate(keyFromVault.Tags, err)
+	ok, err := canCreate(keyFromVault.Tags, err, updatePolicy)
 	if err != nil {
 		return fmt.Errorf("cannot get key %v: %w", secretName, err)
 	}
@@ -707,7 +707,7 @@ func getSecretKey(secret *corev1.Secret, data esv1.PushSecretData) ([]byte, erro
 }
 
 // PushSecret stores secrets into a Key vault instance.
-func (a *Azure) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData) error {
+func (a *Azure) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1.PushSecretData, updatePolicy esv1.PushSecretUpdatePolicy) error {
 	var (
 		value   []byte
 		err     error
@@ -744,19 +744,19 @@ func (a *Azure) PushSecret(ctx context.Context, secret *corev1.Secret, data esv1
 	switch objectType {
 	case defaultObjType:
 		if a.useNewSDK() {
-			return a.setKeyVaultSecretWithNewSDK(ctx, secretName, value, nil, tags)
+			return a.setKeyVaultSecretWithNewSDK(ctx, secretName, value, nil, tags, updatePolicy)
 		}
-		return a.setKeyVaultSecret(ctx, secretName, value, expires, tags)
+		return a.setKeyVaultSecret(ctx, secretName, value, expires, tags, updatePolicy)
 	case objectTypeCert:
 		if a.useNewSDK() {
-			return a.setKeyVaultCertificateWithNewSDK(ctx, secretName, value, tags)
+			return a.setKeyVaultCertificateWithNewSDK(ctx, secretName, value, tags, updatePolicy)
 		}
-		return a.setKeyVaultCertificate(ctx, secretName, value, tags)
+		return a.setKeyVaultCertificate(ctx, secretName, value, tags, updatePolicy)
 	case objectTypeKey:
 		if a.useNewSDK() {
-			return a.setKeyVaultKeyWithNewSDK(ctx, secretName, value, tags)
+			return a.setKeyVaultKeyWithNewSDK(ctx, secretName, value, tags, updatePolicy)
 		}
-		return a.setKeyVaultKey(ctx, secretName, value, tags)
+		return a.setKeyVaultKey(ctx, secretName, value, tags, updatePolicy)
 	default:
 		return fmt.Errorf("secret type %v not supported", objectType)
 	}

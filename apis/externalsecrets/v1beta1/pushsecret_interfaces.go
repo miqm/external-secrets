@@ -31,6 +31,18 @@ type PushSecretData interface {
 	GetProperty() string
 }
 
+// PushSecretUpdatePolicy defines how push secrets are updated in the provider.
+type PushSecretUpdatePolicy string
+
+const (
+	// PushSecretUpdatePolicyReplace replaces existing secrets in the provider.
+	PushSecretUpdatePolicyReplace PushSecretUpdatePolicy = "Replace"
+	// PushSecretUpdatePolicyIfNotExists only creates secrets that don't exist in the provider.
+	PushSecretUpdatePolicyIfNotExists PushSecretUpdatePolicy = "IfNotExists"
+	// PushSecretUpdatePolicyForce updates secrets regardless of external-secrets management markers.
+	PushSecretUpdatePolicyForce PushSecretUpdatePolicy = "Force"
+)
+
 // +kubebuilder:object:root=false
 // +kubebuilder:object:generate:false
 // +k8s:deepcopy-gen:interfaces=nil
